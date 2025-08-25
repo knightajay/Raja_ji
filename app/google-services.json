@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "837544857201",
+    "project_id": "raja-ji-30ae6",
+    "storage_bucket": "raja-ji-30ae6.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:837544857201:android:a96591ed37f97c592355d0",
+        "android_client_info": {
+          "package_name": "com.example.rajaji"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9IcRT902_6ythK2-qZxhaIk2O9c5ndNM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
