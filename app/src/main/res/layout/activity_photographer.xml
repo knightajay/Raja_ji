@@ -4,65 +4,83 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:background="@drawable/_6352112_v859_katie_19"
     android:layout_height="match_parent"
+    android:background="#FFFFFF"
     tools:context=".PhotographerActivity">
 
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="380dp"
-        android:layout_height="49dp"
-        android:layout_marginTop="8dp"
-        android:drawableLeft="@drawable/hotell"
-        android:drawablePadding="26dp"
-        android:elevation="5dp"
-        android:paddingLeft="48dp"
-        android:text="Photographer"
-        android:textColor="#E8CB35"
-        android:textSize="37sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintStart_toEndOf="@+id/backbutton"
-        app:layout_constraintTop_toTopOf="parent" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <SearchView
-        android:id="@+id/searchView"
-        android:layout_width="393dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="10dp"
-        android:background="#8ACFAD"
-        android:gravity="left"
-        android:iconifiedByDefault="false"
-        android:paddingLeft="5dp"
-        android:queryBackground="@android:color/transparent"
-        android:queryHint="search acording to you"
-        android:scrollIndicators="left"
-        android:searchIcon="@drawable/icon__22_"
-        app:circularflow_defaultRadius="12dp"
-        app:circularflow_radiusInDP="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+        <ImageButton
+            android:id="@+id/backbutton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/black" />
+
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:drawablePadding="12dp"
+            android:gravity="center_vertical"
+            android:text="Photographer"
+            android:textColor="@color/black"
+            android:textSize="28sp"
+            android:textStyle="bold|italic"
+            app:drawableStartCompat="@drawable/hotell"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/backbutton"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/searchCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="25dp"
+        app:cardElevation="4dp"
+        android:outlineSpotShadowColor="@color/elevationcolor"
+        app:layout_constraintTop_toBottomOf="@+id/headerLayout">
+
+        <SearchView
+            android:id="@+id/searchView"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:iconifiedByDefault="false"
+            android:theme="@style/ThemeOverlay.AppCompat.Light"
+            android:queryBackground="@android:color/transparent"
+            android:queryHint="Search for photographers or locations"
+            android:searchIcon="@drawable/icon__22_" />
+
+    </androidx.cardview.widget.CardView>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/searchView"
+        app:layout_constraintTop_toBottomOf="@+id/searchCard"
         tools:listitem="@layout/banditem" />
 
-    <ImageButton
-        android:id="@+id/backbutton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="9dp"
-        android:layout_marginTop="10dp"
-        android:background="@android:color/transparent"
-        app:layout_constraintBottom_toBottomOf="@+id/textView3"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/icon" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -5,10 +5,7 @@ import android.util.Log
 import android.widget.ImageButton
 import android.widget.SearchView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.rajaji.Adapter.BandItemAdapter
@@ -26,7 +23,7 @@ class band : AppCompatActivity() {
     private lateinit var backbutton: ImageButton
     private var nList = ArrayList<Banddata>()
     private lateinit var adapter: BandItemAdapter
-    private lateinit var database:FirebaseDatabase
+    private lateinit var database: FirebaseDatabase
     private lateinit var binding: ActivityBandBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,19 +33,17 @@ class band : AppCompatActivity() {
 
         Log.d("BandActivity", "onCreate: Activity created successfully")
 
-        recyclerView = findViewById(R.id.recyclerView)
-        searchView = findViewById(R.id.searchView)
-        backbutton = findViewById(R.id.backbutton)
+        recyclerView = binding.recyclerView
+        searchView = binding.searchView
+        backbutton = binding.backbutton
+        
         recyclerView.setHasFixedSize(true)
         recyclerView.layoutManager = LinearLayoutManager(this)
-
 
         backbutton.setOnClickListener {
             Log.d("BandActivity", "Back button clicked")
             finish()
         }
-
-
 
         // Retrieve data
         retrivedata()
@@ -67,10 +62,10 @@ class band : AppCompatActivity() {
     }
 
     private fun retrivedata() {
-        database=FirebaseDatabase.getInstance()
-        val menuRef =database.reference.child("Band")
+        database = FirebaseDatabase.getInstance()
+        val menuRef = database.reference.child("Band")
         menuRef.addListenerForSingleValueEvent(
-            object :ValueEventListener {
+            object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     nList.clear()
                     for (Snapshot in snapshot.children) {
@@ -86,37 +81,46 @@ class band : AppCompatActivity() {
                 }
 
                 override fun onCancelled(error: DatabaseError) {
-
+                    Log.e("FirebaseData", "Database error: ${error.message}")
                 }
-
             })
     }
 
     private fun setAdapter() {
-
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter= BandItemAdapter(nList,this)
+        // Correctly initialize the class property 'adapter'
+        adapter = BandItemAdapter(nList, this)
+        recyclerView.adapter = adapter
     }
 
-
     private fun filterList(query: String?) {
+        // Safety check to ensure adapter is initialized before use
+        if (!::adapter.isInitialized) {
+            return
+        }
+
         Log.d("BandActivity", "filterList: Filtering data with query: $query")
-        if (query != null) {
-            val filteredList = ArrayList<Banddata>()
+        val filteredList = ArrayList<Banddata>()
+        
+        if (!query.isNullOrBlank()) {
+            val lowerCaseQuery = query.lowercase(Locale.ROOT)
             for (i in nList) {
-                if (i.companyname.lowercase(Locale.ROOT).contains(query.lowercase(Locale.ROOT))
-                    || i.companyAdress.lowercase(Locale.ROOT).contains(query.lowercase(Locale.ROOT))
+                if (i.companyname.lowercase(Locale.ROOT).contains(lowerCaseQuery)
+                    || i.companyAdress.lowercase(Locale.ROOT).contains(lowerCaseQuery)
                 ) {
                     filteredList.add(i)
                 }
             }
             if (filteredList.isEmpty()) {
                 Log.d("BandActivity", "filterList: No data found")
-                Toast.makeText(this, "No data found", Toast.LENGTH_SHORT).show()
+                // Only show toast if needed, but update list to empty
+                adapter.setFilteredList(filteredList)
             } else {
                 Log.d("BandActivity", "filterList: Data filtered successfully")
                 adapter.setFilteredList(filteredList)
             }
+        } else {
+            // If query is empty, show the full original list
+            adapter.setFilteredList(nList)
         }
     }
 }

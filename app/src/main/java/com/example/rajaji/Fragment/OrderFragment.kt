@@ -39,8 +39,8 @@ class OrderFragment : Fragment() {
     private lateinit var companyAddress: String
     private lateinit var companyPrice: String
     private lateinit var companyImage: String
-    private lateinit var orderAccepted :String
-    private lateinit var paymentrecieve :String
+//    private lateinit var orderAccepted :String
+//    private lateinit var paymentrecieve :String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -104,7 +104,7 @@ class OrderFragment : Fragment() {
         userId=auth.currentUser?.uid?:""
         val itemPushKey = databaseReference.child("Orderdetail").push().key
         val orderDetail = orderdetail(
-            userId, nameofusers, addressofuser, emailofuser,
+            userId, nameofusers, addressofuser, emailofuser ,
             companyName, companyAddress, companyPrice, companyImage, contactnumber, selectedDate,itemPushKey,false,false
         )
         val orderReference = databaseReference.child("Orderdetail").child(itemPushKey!!)

@@ -41,26 +41,27 @@ class BandItemAdapter(var nList: List<Banddata>, private val context: Context) :
     }
 
     override fun onBindViewHolder(holder: Bandholder, position: Int) {
-        val carbetData=nList[position]
+        val B = nList[position]
         Glide.with(context)
-            .load(carbetData.image) // Assuming image is a URL string
-            .placeholder(R.drawable.like) // Add a placeholder image
-            .error(R.drawable.banner1) // Add an error image
+            .load(B.image) // Fixed: Added 'B.'
+            .placeholder(R.drawable.like)
+            .error(R.drawable.banner1)
             .into(holder.bandpic)
-        holder.banname.text=carbetData.companyname
-        holder.bandaddres.text=carbetData.companyAdress
-        holder.bandrating.text=carbetData.rating
-        holder.price.text=carbetData.price
+        
+        holder.banname.text = B.companyname // Fixed: Added 'B.'
+        holder.bandaddres.text = B.companyAdress // Fixed: Added 'B.'
+        holder.bandrating.text = B.rating // Fixed: Added 'B.'
+        holder.price.text = B.price // Fixed: Added 'B.'
+        
         holder.itemView.setOnClickListener {
             val intent = Intent(context, DetailActvity::class.java).apply {
-                putExtra("location", carbetData.companyAdress);
-                putExtra("price", carbetData.price);
-                putExtra("name" ,carbetData.companyname)
-                putExtra("rating",carbetData.rating)
-                putExtra("image", carbetData.image)
-
+                putExtra("location", B.companyAdress)
+                putExtra("price", B.price)
+                putExtra("name" ,B.companyname)
+                putExtra("rating", B.rating)
+                putExtra("image", B.image)
             }
-            context.startActivity(intent);
+            context.startActivity(intent)
         }
     }
 }

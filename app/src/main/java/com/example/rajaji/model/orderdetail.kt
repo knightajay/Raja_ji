@@ -9,6 +9,7 @@ class orderdetail(): Parcelable {
     var username: String? = null
     var useradrees: String? = null
     var useremail: String? = null
+
     var companyname: String? = null
     var companyaddress: String? = null
     var companyprice: String? = null
